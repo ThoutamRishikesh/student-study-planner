@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description"
+        content="AI-powered Student Study Planner. Plan, organize, and track your studies efficiently.">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Student Study Planner">
+    <meta name="application-name" content="Student Study Planner">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="format-detection" content="telephone=no">
+    <title>AI Student Study Planner - Get Started</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 16h40v32H12z" fill="url(#logoGrad)" />
+                    <path d="M12 16l20 16 20-16" stroke="#fff" stroke-width="2" fill="none" />
+                    <path d="M12 48l20-16 20 16" stroke="#fff" stroke-width="2" fill="none" />
+                </svg>
+            </span>
+            <span class="logo-text">
+                <span class="main">Student Study</span>
+                <span class="sub">Planner</span>
+            </span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="admin.html" id="nav-admin-link" style="display:none; color:#ff6b6b; font-weight:600;">⚙️
+                    Admin</a></li>
+            <li><a href="login.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Student Study Planner</h1>
+            <p>Your Intelligent AI Study Planning Companion</p>
+            <div class="hero-description">
+                <p>Transform the way you study with our AI-powered planning tool designed specifically for students. Get
+                    personalized study schedules, smart reminders, and intelligent task organization.</p>
+            </div>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary">Get Started</a>
+                <a href="features.html" class="btn btn-secondary">Learn More</a>
+                <button class="btn btn-primary" onclick="generateAIPlan()">Try AI Plan</button>
+            </div>
+            <div id="ai-hero-output" class="ai-output"></div>
+        </div>
+        <div class="hero-image">
+            <div class="illustration">🤖</div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <h2>Why Choose Student Study Planner?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="icon">🎯</div>
+                <h3>Smart Planning</h3>
+                <p>AI-powered scheduling that understands your learning pace and preferences</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">⏰</div>
+                <h3>Time Management</h3>
+                <p>Optimal time allocation for each subject based on difficulty and priority</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Track your study progress with detailed insights and performance metrics</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss a study session with intelligent, personalized notifications</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🎓</div>
+                <h3>Subject Mastery</h3>
+                <p>Organize multiple subjects and track mastery level for each topic</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">💡</div>
+                <h3>AI Insights</h3>
+                <p>Get recommendations on what to study next based on your learning patterns</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Transform Your Studies?</h2>
+        <p>Join thousands of students improving their academic performance</p>
+        <a href="login.html" class="btn btn-primary">Start Planning Now</a>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Student Study Planner. All rights reserved. Your Study Partner Powered by AI.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Show admin link if user is logged in as admin
+        function checkAdminLink() {
+            const userString = localStorage.getItem('currentUser');
+            if (userString) {
+                try {
+                    const user = JSON.parse(userString);
+                    if (user.isAdmin) {
+                        const adminLink = document.getElementById('nav-admin-link');
+                        if (adminLink) adminLink.style.display = 'inline';
+                    }
+                } catch (e) {
+                    console.error('Error checking admin status:', e);
+                }
+            }
+        }
+        checkAdminLink();
+        document.addEventListener('DOMContentLoaded', checkAdminLink);
+    </script>
+</body>
+
+</html>

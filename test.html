@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Student Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+        }
+
+        .test-section h3 {
+            margin-top: 0;
+            color: #6366f1;
+        }
+
+        .test-button {
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            padding: 0.75rem 1.5rem;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .test-button:hover {
+            background: #8b5cf6;
+        }
+
+        .test-output {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .success {
+            color: #10b981;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+
+        .info {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 16h40v32H12z" fill="url(#logoGrad)" />
+                    <path d="M12 16l20 16 20-16" stroke="#fff" stroke-width="2" fill="none" />
+                    <path d="M12 48l20-16 20 16" stroke="#fff" stroke-width="2" fill="none" />
+                </svg>
+            </span>
+            <span class="logo-text">
+                <span class="main">Student Study</span>
+                <span class="sub">Planner</span>
+            </span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="test-container">
+        <h1>🧪 Database & Auth Testing</h1>
+
+        <div class="test-section">
+            <h3>1. Database Status</h3>
+            <button class="test-button" onclick="checkDBStatus()">Check Database Status</button>
+            <div class="test-output" id="db-status">Waiting for test...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Create Test Account</h3>
+            <button class="test-button" onclick="createTestAccount()">Create: test@email.com / password123</button>
+            <div class="test-output" id="create-output">Waiting for test...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. List All Users</h3>
+            <button class="test-button" onclick="listAllUsers()">View All Users</button>
+            <div class="test-output" id="users-output">Waiting for test...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Test Login</h3>
+            <button class="test-button" onclick="testLogin('test@email.com', 'password123')">Login as
+                test@email.com</button>
+            <div class="test-output" id="login-output">Waiting for test...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>5. Clear All Data</h3>
+            <button class="test-button" style="background: #ef4444;" onclick="clearAllTestData()">🗑️ Clear
+                Database</button>
+            <div class="test-output" id="clear-output">Waiting for test...</div>
+        </div>
+
+        <div class="test-section" style="background: #f0fdf4; border-color: #86efac;">
+            <h3>✅ How to Test Signup & Login</h3>
+            <ol>
+                <li>Click "Check Database Status" to verify DB is ready</li>
+                <li>Click "Create Test Account" to create a test user</li>
+                <li>Click "List All Users" to see the account</li>
+                <li>Go to <a href="login.html">Login Page</a> and try signing up with a new email</li>
+                <li>Try logging in with your credentials</li>
+                <li>If successful, you'll be redirected to the dashboard</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function log(elementId, message, type = 'info') {
+            const output = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type; // success, error, or info
+            output.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function checkDBStatus() {
+            const output = document.getElementById('db-status');
+            output.innerHTML = '';
+
+            log('db-status', 'Checking database...', 'info');
+
+            setTimeout(() => {
+                if (dbReady && db) {
+                    log('db-status', '✓ Database is READY', 'success');
+                    log('db-status', 'DB Name: ' + DB_NAME, 'info');
+                    log('db-status', 'Stores: ' + Array.from(db.objectStoreNames).join(', '), 'info');
+                } else {
+                    log('db-status', '✗ Database NOT ready', 'error');
+                    log('db-status', 'dbReady flag: ' + dbReady, 'error');
+                    log('db-status', 'db object: ' + (db ? 'exists' : 'null'), 'error');
+                }
+            }, 500);
+        }
+
+        function createTestAccount() {
+            const output = document.getElementById('create-output');
+            output.innerHTML = '';
+
+            log('create-output', 'Creating test account: test@email.com...', 'info');
+
+            signUpUser('Test User', 'test@email.com', 'password123');
+
+            setTimeout(() => {
+                const message = document.getElementById('signup-message');
+                if (message && message.textContent) {
+                    if (message.classList.contains('success')) {
+                        log('create-output', '✓ ' + message.textContent, 'success');
+                    } else if (message.classList.contains('error')) {
+                        log('create-output', '✗ ' + message.textContent, 'error');
+                    }
+                }
+            }, 1500);
+        }
+
+        function listAllUsers() {
+            const output = document.getElementById('users-output');
+            output.innerHTML = '';
+
+            if (!dbReady || !db) {
+                log('users-output', '✗ Database is not ready', 'error');
+                return;
+            }
+
+            log('users-output', 'Retrieving all users...', 'info');
+
+            const transaction = db.transaction([USERS_STORE], 'readonly');
+            const store = transaction.objectStore(USERS_STORE);
+            const getAllRequest = store.getAll();
+
+            getAllRequest.onerror = () => {
+                log('users-output', '✗ Error: ' + getAllRequest.error, 'error');
+            };
+
+            getAllRequest.onsuccess = () => {
+                const users = getAllRequest.result;
+
+                if (users.length === 0) {
+                    log('users-output', '✓ No users found (database is empty)', 'success');
+                } else {
+                    log('users-output', `✓ Found ${users.length} user(s)`, 'success');
+                    users.forEach((user, index) => {
+                        log('users-output', `User ${index + 1}: ${user.name} (${user.email})`, 'info');
+                    });
+                }
+            };
+        }
+
+        function testLogin(email, password) {
+            const output = document.getElementById('login-output');
+            output.innerHTML = '';
+
+            log('login-output', `Attempting login with ${email}...`, 'info');
+
+            signInUser(email, password);
+
+            setTimeout(() => {
+                const message = document.getElementById('signin-message');
+                if (message && message.textContent) {
+                    if (message.classList.contains('success')) {
+                        log('login-output', '✓ ' + message.textContent, 'success');
+                    } else if (message.classList.contains('error')) {
+                        log('login-output', '✗ ' + message.textContent, 'error');
+                    }
+                }
+            }, 1500);
+        }
+
+        function clearAllTestData() {
+            if (!confirm('Are you sure you want to clear all database data?')) {
+                return;
+            }
+
+            const output = document.getElementById('clear-output');
+            output.innerHTML = '';
+
+            if (!dbReady || !db) {
+                log('clear-output', '✗ Database is not ready', 'error');
+                return;
+            }
+
+            log('clear-output', 'Clearing all stores...', 'info');
+
+            const transaction = db.transaction([USERS_STORE, SUBJECTS_STORE, TASKS_STORE, SCHEDULES_STORE], 'readwrite');
+
+            const stores = [USERS_STORE, SUBJECTS_STORE, TASKS_STORE, SCHEDULES_STORE];
+            stores.forEach(storeName => {
+                const store = transaction.objectStore(storeName);
+                store.clear();
+                log('clear-output', `Cleared ${storeName}`, 'info');
+            });
+
+            transaction.oncomplete = () => {
+                log('clear-output', '✓ All data cleared successfully', 'success');
+            };
+
+            transaction.onerror = () => {
+                log('clear-output', '✗ Error: ' + transaction.error, 'error');
+            };
+        }
+
+        // Auto-check DB status on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkDBStatus();
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

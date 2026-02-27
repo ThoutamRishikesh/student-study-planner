@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Log in to StudyMate AI student study planner.">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Student Study Planner">
+    <meta name="application-name" content="Student Study Planner">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="format-detection" content="telephone=no">
+    <title>Login - Student Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='fgrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%238b5cf6'/></linearGradient></defs><rect width='64' height='64' fill='url(%23fgrad)'/><path d='M12 16h40v32H12z' fill='white'/></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 16h40v32H12z" fill="url(#logoGrad)" />
+                    <path d="M12 16l20 16 20-16" stroke="#fff" stroke-width="2" fill="none" />
+                    <path d="M12 48l20-16 20 16" stroke="#fff" stroke-width="2" fill="none" />
+                </svg>
+            </span>
+            <span class="logo-text">
+                <span class="main">Student Study</span>
+                <span class="sub">Planner</span>
+            </span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="admin.html" id="nav-admin-link" style="display:none; color:#ff6b6b; font-weight:600;">⚙️
+                    Admin</a></li>
+            <li><a href="login.html" class="btn-login active">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Welcome Back!</h1>
+                <p class="subtitle">Sign in to your Student Study Planner account</p>
+                <p class="subtitle" style="font-size:0.9rem; color:#666;">Administrators can log in with their
+                    credentials to access the admin panel.</p>
+
+                <ul class="auth-tabs">
+                    <li><button class="tab-btn active" onclick="switchTab('signin')">Sign In</button></li>
+                    <li><button class="tab-btn" onclick="switchTab('signup')">Sign Up</button></li>
+                </ul>
+
+                <!-- Sign In Form -->
+                <form id="signin-form" class="auth-form active-tab">
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Sign In</button>
+                    <p class="auth-message" id="signin-message"></p>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Create Account</button>
+                    <p class="auth-message" id="signup-message"></p>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Continue exploring: <a href="features.html">View Features</a></p>
+                </div>
+            </div>
+
+            <div class="auth-illustration">
+                <div class="illustration-box">
+                    <span class="big-icon">🎓</span>
+                </div>
+                <h3>Your Path to Academic Excellence</h3>
+                <ul class="features-list">
+                    <li>✓ Smart Study Plans</li>
+                    <li>✓ AI Recommendations</li>
+                    <li>✓ Progress Tracking</li>
+                    <li>✓ Local Data Storage</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Student Study Planner. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Show admin link if user is logged in as admin
+        function checkAdminLink() {
+            const userString = localStorage.getItem('currentUser');
+            if (userString) {
+                try {
+                    const user = JSON.parse(userString);
+                    if (user.isAdmin) {
+                        const adminLink = document.getElementById('nav-admin-link');
+                        if (adminLink) adminLink.style.display = 'inline';
+                    }
+                } catch (e) {
+                    console.error('Error checking admin status:', e);
+                }
+            }
+        }
+
+        // Check admin link immediately and on DOM ready
+        checkAdminLink();
+        document.addEventListener('DOMContentLoaded', checkAdminLink);
+
+        function switchTab(tab) {
+            event.preventDefault();
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active-tab'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tab + '-form').classList.add('active-tab');
+            event.target.classList.add('active');
+
+            // Clear previous messages
+            document.getElementById('signin-message').textContent = '';
+            document.getElementById('signin-message').classList.remove('success', 'error');
+            document.getElementById('signup-message').textContent = '';
+            document.getElementById('signup-message').classList.remove('success', 'error');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Login page loaded');
+
+            const signInForm = document.getElementById('signin-form');
+            const signUpForm = document.getElementById('signup-form');
+
+            if (signInForm) {
+                signInForm.addEventListener('submit', handleSignIn);
+            }
+            if (signUpForm) {
+                signUpForm.addEventListener('submit', handleSignUp);
+            }
+        });
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            console.log('Sign in form submitted');
+
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+
+            console.log('Signing in with email:', email);
+            signInUser(email, password);
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            console.log('Sign up form submitted');
+
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+
+            console.log('Signup attempt for:', email);
+
+            if (password !== confirm) {
+                console.log('Passwords do not match');
+                const messageElem = document.getElementById('signup-message');
+                messageElem.textContent = '✗ Passwords do not match!';
+                messageElem.classList.add('error');
+                messageElem.classList.remove('success');
+                return;
+            }
+
+            signUpUser(name, email, password);
+        }
+    </script>
+</body>
+
+</html>

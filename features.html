@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description"
+        content="Explore the features of Student Study Planner - your intelligent study planning companion.">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Student Study Planner">
+    <meta name="application-name" content="Student Study Planner">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="format-detection" content="telephone=no">
+    <title>Features - Student Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='fgrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%236366f1'/><stop offset='100%' stop-color='%238b5cf6'/></linearGradient></defs><rect width='64' height='64' fill='url(%23fgrad)'/><path d='M12 16h40v32H12z' fill='white'/></svg>">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 16h40v32H12z" fill="url(#logoGrad)" />
+                    <path d="M12 16l20 16 20-16" stroke="#fff" stroke-width="2" fill="none" />
+                    <path d="M12 48l20-16 20 16" stroke="#fff" stroke-width="2" fill="none" />
+                </svg>
+            </span>
+            <span class="logo-text">
+                <span class="main">Student Study</span>
+                <span class="sub">Planner</span>
+            </span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html" class="active">Features</a></li>
+            <li><a href="admin.html" id="nav-admin-link" style="display:none; color:#ff6b6b; font-weight:600;">⚙️
+                    Admin</a></li>
+            <li><a href="login.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-small">
+        <h1>Powerful Features for Smarter Studying</h1>
+        <p>Everything you need to optimize your study routine</p>
+        <p style="font-size:0.9rem; color:#555;">*Note: some features may be enabled/disabled by an administrator in
+            managed environments.*</p>
+    </section>
+
+    <section class="features-section">
+        <div class="features-container">
+            <!-- Feature 1 -->
+            <div class="feature-row">
+                <div class="feature-image">
+                    <div class="feature-icon">🤖</div>
+                </div>
+                <div class="feature-content">
+                    <h3>AI-Powered Planning</h3>
+                    <p>Our intelligent algorithm analyzes your learning patterns and creates personalized study plans
+                        tailored to your pace and preferences. Get smarter recommendations every day.</p>
+                    <ul class="feature-list">
+                        <li>✓ Personalized learning paths</li>
+                        <li>✓ Adaptive study schedules</li>
+                        <li>✓ Smart topic sequencing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-row reverse">
+                <div class="feature-image">
+                    <div class="feature-icon">📊</div>
+                </div>
+                <div class="feature-content">
+                    <h3>Advanced Analytics</h3>
+                    <p>Track your progress with detailed insights into your study habits. Visualize your performance
+                        across subjects and identify areas for improvement with actionable analytics.</p>
+                    <ul class="feature-list">
+                        <li>✓ Detailed study reports</li>
+                        <li>✓ Performance metrics</li>
+                        <li>✓ Learning streaks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-row">
+                <div class="feature-image">
+                    <div class="feature-icon">⏰</div>
+                </div>
+                <div class="feature-content">
+                    <h3>Smart Time Management</h3>
+                    <p>Optimize your study time allocation. Our AI determines the perfect balance between subjects based
+                        on difficulty, priority, and upcoming exams.</p>
+                    <ul class="feature-list">
+                        <li>✓ Optimal time splitting</li>
+                        <li>✓ Break reminders</li>
+                        <li>✓ Exam countdown timers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-row reverse">
+                <div class="feature-image">
+                    <div class="feature-icon">📚</div>
+                </div>
+                <div class="feature-content">
+                    <h3>Subject Organization</h3>
+                    <p>Manage all your subjects in one place. Organize topics, track difficulty levels, and set target
+                        grades for each subject to stay focused on your goals.</p>
+                    <ul class="feature-list">
+                        <li>✓ Multi-subject support</li>
+                        <li>✓ Topic hierarchies</li>
+                        <li>✓ Grade tracking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-row">
+                <div class="feature-image">
+                    <div class="feature-icon">✓</div>
+                </div>
+                <div class="feature-content">
+                    <h3>Task Management</h3>
+                    <p>Create, track, and complete study tasks with ease. Prioritize tasks, set deadlines, and get
+                        notified when deadlines approach.</p>
+                    <ul class="feature-list">
+                        <li>✓ Task prioritization</li>
+                        <li>✓ Due date tracking</li>
+                        <li>✓ Completion milestones</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="feature-row reverse">
+                <div class="feature-image">
+                    <div class="feature-icon">💾</div>
+                </div>
+                <div class="feature-content">
+                    <h3>Local Data Storage</h3>
+                    <p>All your data is stored securely on your device using browser database technology. No cloud sync
+                        needed - your privacy is protected, and your data is always accessible offline.</p>
+                    <ul class="feature-list">
+                        <li>✓ 100% offline capability</li>
+                        <li>✓ Secure local storage</li>
+                        <li>✓ Data export option</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <h2>Why StudyMate AI?</h2>
+        <div class="comparison-table">
+            <div class="comparison-card">
+                <h4>📌 Traditional Method</h4>
+                <ul class="comparison-list">
+                    <li>❌ Manual plan creation</li>
+                    <li>❌ No personalization</li>
+                    <li>❌ No progress tracking</li>
+                    <li>❌ Easy to forget tasks</li>
+                    <li>❌ Time-consuming setup</li>
+                </ul>
+            </div>
+
+            <div class="comparison-card highlight">
+                <div class="badge">RECOMMENDED</div>
+                <h4>🚀 StudyMate AI</h4>
+                <ul class="comparison-list">
+                    <li>✅ AI-powered planning</li>
+                    <li>✅ Fully personalized</li>
+                    <li>✅ Real-time analytics</li>
+                    <li>✅ Smart reminders</li>
+                    <li>✅ Setup in seconds</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h4>Is my data secure?</h4>
+                <p>Yes! All data is stored locally on your device using IndexedDB. We don't have access to your data,
+                    and nothing is sent to external servers.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Can I use this offline?</h4>
+                <p>Absolutely! StudyMate AI is completely offline-first. Once loaded, you can use all features without
+                    internet connection.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>How does the AI work?</h4>
+                <p>Our AI analyzes your study patterns, learning pace, task difficulty, and priorities to create
+                    intelligent recommendations and optimal schedules.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Can I export my data?</h4>
+                <p>Yes! You can export all your data from the Settings tab in your dashboard at any time.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Is there a cost?</h4>
+                <p>StudyMate AI is completely free to use. No hidden fees, no premium tiers - just pure study planning
+                    power.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>What devices does it work on?</h4>
+                <p>Works on any device with a modern web browser - desktop, tablet, or smartphone. Your data syncs
+                    across all your devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Revolutionize Your Study Habits?</h2>
+        <p>Join thousands of students who are already improving their academic performance</p>
+        <a href="login.html" class="btn btn-primary">Start Free Today</a>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Student Study Planner. All rights reserved. Your Study Partner Powered by AI.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Show admin link if user is logged in as admin
+        function checkAdminLink() {
+            const userString = localStorage.getItem('currentUser');
+            if (userString) {
+                try {
+                    const user = JSON.parse(userString);
+                    if (user.isAdmin) {
+                        const adminLink = document.getElementById('nav-admin-link');
+                        if (adminLink) adminLink.style.display = 'inline';
+                    }
+                } catch (e) {
+                    console.error('Error checking admin status:', e);
+                }
+            }
+        }
+        checkAdminLink();
+        document.addEventListener('DOMContentLoaded', checkAdminLink);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Student Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #6366f1;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        button {
+            margin-right: 5px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        button.delete {
+            background: #e53e3e;
+            color: white;
+        }
+
+        button.admin-toggle {
+            background: #3182ce;
+            color: white;
+        }
+
+        .logout-btn {
+            background: #f56565;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Administrator Panel</h1>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </header>
+    <main>
+        <section id="user-management">
+            <h2>User Accounts</h2>
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- populated by script -->
+                </tbody>
+            </table>
+        </section>
+        <section id="feature-controls">
+            <h2>Feature Toggles</h2>
+            <label><input type="checkbox" id="feature-subjects" onchange="toggleFeature('subjects')"> Subjects</label>
+            <label><input type="checkbox" id="feature-tasks" onchange="toggleFeature('tasks')"> Tasks</label>
+            <label><input type="checkbox" id="feature-schedule" onchange="toggleFeature('schedule')"> Schedule</label>
+            <label><input type="checkbox" id="feature-analytics" onchange="toggleFeature('analytics')">
+                Analytics</label>
+            <label><input type="checkbox" id="feature-settings" onchange="toggleFeature('settings')"> Settings</label>
+            <label><input type="checkbox" id="feature-signup" onchange="toggleFeature('signup')"> Allow new
+                registrations (signup)</label>
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!currentUser || !currentUser.isAdmin) {
+                window.location.href = 'login.html';
+                return;
+            }
+            // Wait for database to be ready before initializing admin panel
+            const waitForDb = setInterval(() => {
+                if (typeof dbReady !== 'undefined' && dbReady && db) {
+                    clearInterval(waitForDb);
+                    initializeAdminPanel();
+                }
+            }, 50);
+            // Timeout after 10 seconds
+            setTimeout(() => {
+                clearInterval(waitForDb);
+                if (!dbReady || !db) {
+                    alert('Database failed to initialize. Please refresh the page.');
+                    window.location.href = 'login.html';
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+
+</html>
